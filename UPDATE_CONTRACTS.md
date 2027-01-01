@@ -6,11 +6,12 @@ This section outlines the steps required to update the Ziren contracts repositor
 
 Let's add the verifier contracts for a new `zkm-sdk` tag.
 
-1. Change the version tag in `Cargo.toml` to the target `Ziren` version (or pin a `rev` until that tag exists).
+1. Change the version tag in `Cargo.toml` to the target `Ziren` version. Use the release tag, not an earlier commit: `VK_ROOT` can still change before the tag.
 
 ```toml
 [dependencies]
 zkm-sdk = { git = "https://github.com/ProjectZKM/Ziren", tag = "<ZKM_TAG>" }
+zkm-verifier = { git = "https://github.com/ProjectZKM/Ziren", tag = "<ZKM_TAG>" }
 ```
 
 2. Update `contracts/src` with the new verifier contracts.
@@ -23,6 +24,9 @@ cargo run --bin artifacts --release
 
 This will download the circuit artifacts for the Ziren version, write the verifier contracts to `contracts/src/{ZKM_CIRCUIT_VERSION}`, and create the deploy scripts in `contracts/script/deploy/{ZKM_CIRCUIT_VERSION}` from those of `v2.1.0`.
 
+`VERSION` and `VK_ROOT` are set from the release in `Cargo.toml`, because several releases can share one
+circuit archive. The command stops if the Groth16 or Plonk key of the archive is not the key of the release.
+
 ## Add Tests for the New Verifier Contracts
 
 The tests in `contracts/test/{ZKM_CIRCUIT_VERSION}/` verify real Groth16 and Plonk proofs, which
@@ -30,8 +34,7 @@ are read from `contracts/test/{ZKM_CIRCUIT_VERSION}/fixtures/{groth16,plonk}-fix
 The [`fixtures`](./fixtures) workspace generates them.
 
 1. Point the Ziren dependencies in [`fixtures/Cargo.toml`](./fixtures/Cargo.toml) at the Ziren
-   version whose circuits produced the new contracts (a tag, or a `rev` on `main` until that tag
-   exists), and copy that commit's `rust-toolchain.toml` to `fixtures/`.
+   release of the new contracts, by its tag, and copy that commit's `rust-toolchain.toml` to `fixtures/`.
 
 2. Generate the fixtures:
 

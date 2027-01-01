@@ -11,4 +11,7 @@ path = "src/bin/artifacts.rs"
 anyhow = "1.0.86"
 dotenv = "0.15.0"
 log = "0.4.21"
-zkm-sdk = { git = "https://github.com/ProjectZKM/Ziren", rev = "a87a909ff9a960abd1e115ae877fb779bdecefdd" }
+hex = "0.4.3"
+sha2 = "0.10.8"
+zkm-sdk = { git = "https://github.com/ProjectZKM/Ziren", tag = "v2.1.0" }
+zkm-verifier = { git = "https://github.com/ProjectZKM/Ziren", tag = "v2.1.0" }
