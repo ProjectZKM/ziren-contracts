@@ -86,6 +86,9 @@ By default (`REGISTER_ROUTE=false`) the script only deploys the verifier and wri
 REGISTER_ROUTE=true FOUNDRY_PROFILE=deploy forge script ./script/deploy/v2.1.0/ZKMVerifierPlonk.s.sol:ZKMVerifierScript --private-key $PRIVATE_KEY --verify --verifier etherscan --multi --broadcast
 ```
 
+> [!NOTE]
+> A gateway has one route for each verifier selector, which is the first 4 bytes of `VERIFIER_HASH`. `v2.1.0` and `v2.2.0` have the same Groth16 and Plonk keys and differ in `VK_ROOT` only, so one gateway cannot route both, and a route cannot be replaced. Deploy a gateway for each of them, or call the verifier directly.
+
 ### Freezing Verifiers
 
 > [!WARNING]
