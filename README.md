@@ -7,10 +7,10 @@ This repository contains the smart contracts for verifying [Ziren](https://githu
 To install the latest release version:
 
 ```bash
-forge install ProjectZKM/zkm-contracts
+forge install ProjectZKM/ziren-contracts
 ```
 
-Add `@zkm-contracts/=lib/zkm-contracts/contracts/src/` in `remappings.txt`.
+Add `@zkm-contracts/=lib/ziren-contracts/contracts/src/` in `remappings.txt`.
 
 ### Usage
 

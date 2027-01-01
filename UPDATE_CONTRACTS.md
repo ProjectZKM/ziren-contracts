@@ -1,4 +1,4 @@
-# Add a new Ziren Version to `zkm-contracts`
+# Add a new Ziren Version to `ziren-contracts`
 
 This section outlines the steps required to update the Ziren contracts repository with a new Ziren version. Follow these instructions to ensure the ZKM contracts are correctly updated and aligned with the latest version.
 
@@ -66,7 +66,7 @@ For users to use the contracts associated with a specific `zkm-sdk` tag, we need
 
 1. Open a PR to add the changes to `main`.
 2. After merging to `main`, create a release tag with the same version as the Ziren version used (e.g. `v2.1.0`). For release candidates (e.g. `v2.1.0-rc.1`), the release tag should be a **pre-release** tag.
-3. Now users will be able to install contracts for this version with `forge install ProjectZKM/zkm-contracts@VERSION`. By default, `forge install` will install the latest release.
+3. Now users will be able to install contracts for this version with `forge install ProjectZKM/ziren-contracts@VERSION`. By default, `forge install` will install the latest release.
 
 ## Appendix
 
