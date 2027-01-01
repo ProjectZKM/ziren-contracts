@@ -10,9 +10,9 @@ resolver = "2"
 edition = "2021"
 publish = false
 
-# Pin to the Ziren commit whose circuits match the verifier contracts under test
-# (here: v2.1.0, the same VK_ROOT / groth16_vk / plonk_vk as contracts/src/v2.1.0).
+# Pin to the Ziren release whose VK_ROOT, groth16_vk and plonk_vk the verifier contracts under
+# test hold.
 [workspace.dependencies]
-zkm-build = { git = "https://github.com/ProjectZKM/Ziren", rev = "a87a909ff9a960abd1e115ae877fb779bdecefdd" }
-zkm-sdk = { git = "https://github.com/ProjectZKM/Ziren", rev = "a87a909ff9a960abd1e115ae877fb779bdecefdd" }
-zkm-zkvm = { git = "https://github.com/ProjectZKM/Ziren", rev = "a87a909ff9a960abd1e115ae877fb779bdecefdd" }
+zkm-build = { git = "https://github.com/ProjectZKM/Ziren", tag = "v2.1.0" }
+zkm-sdk = { git = "https://github.com/ProjectZKM/Ziren", tag = "v2.1.0" }
+zkm-zkvm = { git = "https://github.com/ProjectZKM/Ziren", tag = "v2.1.0" }

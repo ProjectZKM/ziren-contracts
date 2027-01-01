@@ -33,7 +33,7 @@ contract ZKMVerifier is Groth16Verifier, IZKMVerifierWithHash {
     /// to the published recursion programs and rules out one built around a substituted compose,
     /// leaf or shrink program.
     function VK_ROOT() public pure returns (bytes32) {
-        return 0x00733860cb7108cda67a8bc36a4826da8d62fbc26f7a94d87ef8ed3237c3d39e;
+        return 0x0068ef6dee0b404be1ac5da7504e3767a1f90a5e89beb07f35550709584edfd2;
     }
 
     /// @notice Hashes the public values to a field elements inside Bn254.

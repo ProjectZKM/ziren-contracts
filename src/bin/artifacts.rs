@@ -1,9 +1,36 @@
-use anyhow::Result;
+use anyhow::{ensure, Context, Result};
+use sha2::{Digest, Sha256};
 use zkm_sdk::install::{try_install_circuit_artifacts, CircuitArtifacts};
 use zkm_sdk::utils::setup_logger;
 use zkm_sdk::ZKM_CIRCUIT_VERSION;
 use std::fs::{create_dir_all, read, read_dir, write};
+use std::ops::Range;
 use std::path::PathBuf;
+use zkm_verifier::{GROTH16_VK_BYTES, PLONK_VK_BYTES, VK_ROOT_BYTES};
+
+/// Where the value that the function `name` of a generated verifier returns is in its source.
+fn return_value(source: &str, name: &str) -> Result<Range<usize>> {
+    let function = source.find(&format!("function {name}()")).with_context(|| format!("no {name}"))?;
+    let start = function + source[function..].find("return ").context("no return")? + "return ".len();
+    let end = start + source[start..].find(';').context("no end of the return")?;
+    Ok(start..end)
+}
+
+/// Writes the version and the root of the recursion verifying keys of this Ziren release into a
+/// generated verifier, and checks that its Groth16 or Plonk key is the one of the release.
+///
+/// Several releases can share one circuit archive. The contracts in it hold the root of the
+/// commit that built the archive, and a proof of a release with another root does not verify.
+fn bind_to_release(mut source: String, vk: &[u8]) -> Result<String> {
+    let hash = format!("0x{}", hex::encode(Sha256::digest(vk)));
+    let found = &source[return_value(&source, "VERIFIER_HASH")?];
+    ensure!(found == hash, "the contract has the key {found}, the release has {hash}");
+    let version = return_value(&source, "VERSION")?;
+    source.replace_range(version, &format!("\"{ZKM_CIRCUIT_VERSION}\""));
+    let root = return_value(&source, "VK_ROOT")?;
+    source.replace_range(root, &format!("0x{}", hex::encode(*VK_ROOT_BYTES)));
+    Ok(source)
+}
 
 fn main() -> Result<()> {
     dotenv::dotenv().ok();
@@ -28,11 +55,14 @@ fn main() -> Result<()> {
         // Write each Solidity file to the contracts directory.
         for sol_file in sol_files {
             let sol_file_path = sol_file.path();
-            let sol_file_contents = read(&sol_file_path)?;
-            write(
-                contracts_src_dir.join(sol_file_path.file_name().unwrap()),
-                sol_file_contents,
-            )?;
+            let file_name = sol_file_path.file_name().unwrap().to_owned();
+            let contents = String::from_utf8(read(&sol_file_path)?)?;
+            let contents = match file_name.to_str() {
+                Some("ZKMVerifierGroth16.sol") => bind_to_release(contents, *GROTH16_VK_BYTES)?,
+                Some("ZKMVerifierPlonk.sol") => bind_to_release(contents, *PLONK_VK_BYTES)?,
+                _ => contents,
+            };
+            write(contracts_src_dir.join(file_name), contents)?;
         }
     }
 
@@ -40,6 +70,11 @@ fn main() -> Result<()> {
         "Added the new verifier contracts to {}",
         contracts_src_dir.display()
     );
+
+    // The scripts of v2.1.0 are the template and stay as they are.
+    if ZKM_CIRCUIT_VERSION == "v2.1.0" {
+        return Ok(());
+    }
 
     // Copy deployment scripts from v2.1.0 to {ZKM_CIRCUIT_VERSION}
     let source_deploy_dir = PathBuf::from("contracts/script/deploy/v2.1.0");
