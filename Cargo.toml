@@ -13,5 +13,5 @@ dotenv = "0.15.0"
 log = "0.4.21"
 hex = "0.4.3"
 sha2 = "0.10.8"
-zkm-sdk = { git = "https://github.com/ProjectZKM/Ziren", tag = "v2.1.0" }
-zkm-verifier = { git = "https://github.com/ProjectZKM/Ziren", tag = "v2.1.0" }
+zkm-sdk = { git = "https://github.com/ProjectZKM/Ziren", tag = "v2.2.2" }
+zkm-verifier = { git = "https://github.com/ProjectZKM/Ziren", tag = "v2.2.2" }
